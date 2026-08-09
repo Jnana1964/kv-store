@@ -1,0 +1,53 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: kv-store
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.kvstore: INFO
+    root: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{20} - %msg%n"
+
+kvstore:
+  # This node's logical id. Must match one of the keys in cluster-nodes.
+  node-id: ${NODE_ID:node1}
+
+  # Comma-separated "nodeId=host:port" pairs describing every node in the cluster.
+  # Example: node1=node1:8080,node2=node2:8080,node3=node3:8080
+  cluster-nodes: ${CLUSTER_NODES:node1=localhost:8080}
+
+  # Replication factor: how many physical nodes hold a copy of each key.
+  replication-factor: ${REPLICATION_FACTOR:3}
+
+  # Quorum sizes. With N=3, W=2, R=2 the cluster tolerates exactly one node
+  # being unreachable (W+R > N guarantees read-your-write consistency).
+  write-quorum: ${WRITE_QUORUM:2}
+  read-quorum: ${READ_QUORUM:2}
+
+  # Virtual nodes (tokens) per physical node on the hash ring. Higher = more
+  # even key distribution, at the cost of a bigger in-memory ring.
+  virtual-nodes: ${VIRTUAL_NODES:150}
+
+  # Per-request timeout (ms) when the coordinator talks to a replica.
+  # Kept short so a dead node fails fast instead of blocking the quorum wait.
+  request-timeout-ms: ${REQUEST_TIMEOUT_MS:800}
+
+  # Whether read-repair is performed when a stale replica is caught during a read.
+  read-repair-enabled: ${READ_REPAIR_ENABLED:true}
+
+  wal:
+    enabled: ${WAL_ENABLED:true}
+    path: ${WAL_PATH:./data/wal.log}

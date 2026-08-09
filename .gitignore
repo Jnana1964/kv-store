@@ -1,0 +1,7 @@
+target/
+data/
+results/
+*.log
+.idea/
+*.iml
+.DS_Store

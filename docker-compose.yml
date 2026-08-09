@@ -1,0 +1,86 @@
+x-common: &common
+  build: .
+  environment: &common-env
+    PORT: 8080
+    CLUSTER_NODES: "node1=node1:8080,node2=node2:8080,node3=node3:8080,node4=node4:8080,node5=node5:8080"
+    REPLICATION_FACTOR: 3
+    WRITE_QUORUM: 2
+    READ_QUORUM: 2
+    VIRTUAL_NODES: 150
+    REQUEST_TIMEOUT_MS: 800
+    READ_REPAIR_ENABLED: "true"
+    WAL_ENABLED: "true"
+    WAL_PATH: "/data/wal.log"
+  healthcheck:
+    test: ["CMD", "curl", "-f", "http://localhost:8080/internal/health"]
+    interval: 5s
+    timeout: 3s
+    retries: 5
+    start_period: 15s
+  networks:
+    - kv-net
+
+services:
+  node1:
+    <<: *common
+    container_name: kv-node1
+    hostname: node1
+    environment:
+      <<: *common-env
+      NODE_ID: node1
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./data/node1:/data
+
+  node2:
+    <<: *common
+    container_name: kv-node2
+    hostname: node2
+    environment:
+      <<: *common-env
+      NODE_ID: node2
+    ports:
+      - "8082:8080"
+    volumes:
+      - ./data/node2:/data
+
+  node3:
+    <<: *common
+    container_name: kv-node3
+    hostname: node3
+    environment:
+      <<: *common-env
+      NODE_ID: node3
+    ports:
+      - "8083:8080"
+    volumes:
+      - ./data/node3:/data
+
+  node4:
+    <<: *common
+    container_name: kv-node4
+    hostname: node4
+    environment:
+      <<: *common-env
+      NODE_ID: node4
+    ports:
+      - "8084:8080"
+    volumes:
+      - ./data/node4:/data
+
+  node5:
+    <<: *common
+    container_name: kv-node5
+    hostname: node5
+    environment:
+      <<: *common-env
+      NODE_ID: node5
+    ports:
+      - "8085:8080"
+    volumes:
+      - ./data/node5:/data
+
+networks:
+  kv-net:
+    driver: bridge
