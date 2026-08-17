@@ -1,12 +1,22 @@
+<div align="center">
+
 # 🔑 kv-store
 
-**A Distributed Key-Value Store Built for Correctness Under Node Failure**
+### A Distributed Key-Value Store
 
-Consistent Hashing → Quorum Replication (N=3, W=2, R=2) → Last-Write-Wins → Proven With a Real Failure-Injection Test, Not Claimed
+**Consistent Hashing → Quorum Replication → Last-Write-Wins → Read-Repair → Failure-Injection Tested**
 
-![Java](https://img.shields.io/badge/Java-11-ED8B00?logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-2.7-6DB33F?logo=springboot&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white) ![k6](https://img.shields.io/badge/k6-load--tested-7D64FF?logo=k6&logoColor=white) ![JUnit](https://img.shields.io/badge/JUnit-5-25A162?logo=junit5&logoColor=white) ![Nodes](https://img.shields.io/badge/cluster-5_nodes-blue)
+![STATUS](https://img.shields.io/badge/STATUS-FAILURE--TESTED-brightgreen?style=for-the-badge) ![JAVA](https://img.shields.io/badge/JAVA-11-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white) ![SPRING BOOT](https://img.shields.io/badge/SPRING%20BOOT-6DB33F?style=for-the-badge&logo=springboot&logoColor=white) ![DOCKER](https://img.shields.io/badge/DOCKER-COMPOSE-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+![K6](https://img.shields.io/badge/K6-LOAD%20TESTED-7D64FF?style=for-the-badge&logo=k6&logoColor=white) ![JUNIT](https://img.shields.io/badge/JUNIT-5-25A162?style=for-the-badge&logo=junit5&logoColor=white) ![CLUSTER](https://img.shields.io/badge/CLUSTER-5%20NODES-blue?style=for-the-badge)
+
+*Hash deterministically. Replicate quorum-safe. Prove it under failure.*
+
+</div>
 
 ---
+
+## 🎯 What is kv-store?
 
 A small distributed key-value store: a cluster of Java/Spring Boot nodes that
 replicate data across machines and stay correct and available even when
