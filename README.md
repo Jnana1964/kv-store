@@ -288,4 +288,4 @@ reliable signal for "did the failure actually get tolerated."
 
 **Bollu Jnana Keerthana** · Computer Science Engineering · SRM University
 
-[GitHub](https://github.com/Jnana1964) · [LinkedIn](PASTE_YOUR_LINKEDIN_URL_HERE)
+[GitHub](https://github.com/Jnana1964) · [Portfolio](https://jnana1964.github.io) . jnanabollu@gmail.com
